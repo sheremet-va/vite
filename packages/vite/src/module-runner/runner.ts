@@ -438,7 +438,8 @@ export class ModuleRunner {
       // it's possible to provide an object with toString() method inside import()
       dep = String(dep)
       if (dep[0] === '.') {
-        dep = posixJoin(posixDirname(url), dep)
+        // `url` can be a relative import specifier, `mod.url` is already resolved
+        dep = posixJoin(posixDirname(mod.url), dep)
       }
       return request(dep, { isDynamicImport: true })
     }
